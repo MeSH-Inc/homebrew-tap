@@ -20,4 +20,4 @@ brew install MeSH-Inc/tap/pleb
 | Formula | Source | Description |
 | :--- | :--- | :--- |
 | `pleb` | [MeSH-Inc/pleb](https://github.com/MeSH-Inc/pleb) | Local, zero-telemetry web acquisition and search CLI for AI agents (`reqwest` / `rustls` build) |
-| `yolomac` | [MeSH-Inc/yolomac](https://github.com/MeSH-Inc/yolomac) | One-time macOS developer and agentic workflow setup CLI (Spotlight, Developer Tools/TCC, Time Machine, maxfiles, external APFS SSD Rust caching) |
+| `devmac` | [MeSH-Inc/devmac](https://github.com/MeSH-Inc/devmac) | One-time macOS developer and agentic workflow setup CLI (Spotlight, Developer Tools/TCC, Time Machine, maxfiles, external APFS SSD Rust caching) |
