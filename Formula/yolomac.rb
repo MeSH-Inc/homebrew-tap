@@ -1,8 +1,8 @@
 class Yolomac < Formula
   desc "One-time macOS developer and agentic workflow setup CLI"
   homepage "https://github.com/MeSH-Inc/yolomac"
-  url "https://github.com/MeSH-Inc/yolomac/releases/download/v0.1.0/yolomac-v0.1.0-universal-apple-darwin.tar.gz"
-  sha256 "ea4d549eb8aca2766d05267794df9552f6166bcd9c0daae664cbf5ddf34fedcf"
+  url "https://github.com/MeSH-Inc/yolomac/releases/download/v0.2.0/yolomac-v0.2.0-universal-apple-darwin.tar.gz"
+  sha256 "ab6b46453036f7c0f7eb16fa3006b8d1fba1ca5154c25db6c72283d9eff9c43b"
   license "MIT"
   depends_on :macos
 
@@ -12,7 +12,7 @@ class Yolomac < Formula
   end
 
   test do
-    assert_match "yolomac 0.1.0", shell_output("#{bin}/yolomac --version")
+    assert_match "yolomac 0.2.0", shell_output("#{bin}/yolomac --version")
     output = shell_output("#{bin}/yolomac list --json")
     assert_match "limits.maxfiles", output
   end
