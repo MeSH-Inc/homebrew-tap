@@ -6,9 +6,12 @@
 class Pleb < Formula
   desc "Local, zero-telemetry web acquisition and search CLI for AI agents"
   homepage "https://github.com/MeSH-Inc/pleb"
-  version "1.0.0-rc.19"
   license "MIT"
-  head "https://github.com/MeSH-Inc/pleb.git", branch: "main"
+
+  head do
+    url "https://github.com/MeSH-Inc/pleb.git", branch: "main"
+    depends_on "rust" => :build
+  end
 
   on_macos do
     if Hardware::CPU.arm?
@@ -35,10 +38,6 @@ class Pleb < Formula
     end
   end
 
-  head do
-    depends_on "rust" => :build
-  end
-
   def prebuilt_cronet?
     !build.head? && ((OS.mac? && Hardware::CPU.arm?) || (OS.linux? && (Hardware::CPU.intel? || Hardware::CPU.arm?)))
   end
@@ -55,8 +54,6 @@ class Pleb < Formula
       end
       pkgshare.install Dir["share/pleb/*"]
       prefix.install "THIRD_PARTY_NOTICES.md"
-      prefix.install "STABILITY.md" if File.exist?("STABILITY.md")
-      prefix.install "SECURITY.md" if File.exist?("SECURITY.md")
     else
       # Source fallback for platforms without a prebuilt Cronet archive (or --HEAD).
       system "cargo", "install", *std_cargo_args
@@ -69,9 +66,9 @@ class Pleb < Formula
       (pkgshare/"cef").install Dir["cef/*"]
       (pkgshare/"skills").install "skills/pleb"
       prefix.install "THIRD_PARTY_NOTICES.md" if File.exist?("THIRD_PARTY_NOTICES.md")
-      prefix.install "STABILITY.md" if File.exist?("STABILITY.md")
-      prefix.install "SECURITY.md" if File.exist?("SECURITY.md")
     end
+    prefix.install "STABILITY.md" if File.exist?("STABILITY.md")
+    prefix.install "SECURITY.md" if File.exist?("SECURITY.md")
     (pkgshare/"docs").install "docs/32-migration-0x-to-1.0.md"
   end
 
@@ -87,7 +84,7 @@ class Pleb < Formula
       "install-cef-linux.sh"
     end
     renderer = if cef_script
-      "To install or refresh CEF (egress-v2), stop the daemon and run:\n  bash #{pkgshare}/scripts/#{cef_script} --force"
+      "To set up CEF (egress-v2), stop the daemon and run\n  bash #{pkgshare}/scripts/#{cef_script} --force"
     else
       "CEF requires Apple Silicon macOS or Linux. Use --cdp-url for browser rendering on Intel macOS."
     end
